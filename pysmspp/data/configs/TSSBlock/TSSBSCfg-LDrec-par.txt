@@ -3,8 +3,8 @@
 #
 # TSSBSCfg-LDrec.txt with a ParallelBundleSolver as its bundle: the
 # components of an iteration are evaluated by 8 threads and consumed in
-# a fixed order (intParFrm 1), so that the run does not depend on the
-# order the threads finish in.
+# the order they are completed in (intParFrm 0), so that no thread waits
+# for another; the run is therefore not reproducible.
 #
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -30,7 +30,7 @@ LagrangianDualSolver  # name of the Solver
 6 # number of integer parameters
 
 intMaxThread      8 # threads evaluating the components of an iteration
-intParFrm         1 # futures consumed in a fixed order: deterministic
+intParFrm         0 # futures consumed as they complete: no idle thread
 
 intRecursive      1 # decompose the descendants too
 
