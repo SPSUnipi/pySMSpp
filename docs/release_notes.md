@@ -9,6 +9,7 @@
 ### Minor Changes and Bug Fixes
 
 * The BundleSolver of `InvestmentBlock/BSPar.txt` and of `TSSBlock/TSSBSCfg-IB.txt` uses the trust region (`intMPStbl 4`), whose master is a linear program: the quadratic master of the proximal stabilization is not always solved by the active set method of HiGHS, which left `BSPar.txt` 10% above the optimum on a PyPSA-Eur network and in a loop of errors of the master on Man0euVRE, and stopped `TSSBSCfg-IB.txt` with an error close to the optimum.
+* The BundleSolver of the Lagrangian dual of `SVMBlock/SVMSCfg-LD.txt` (`LDCfg.txt`) uses the trust region (`intMPStbl 4`) as well: with the proximal stabilization the active set method of HiGHS failed on the quadratic master, and the training stopped with an error.
 * Fix the feasibility cuts of the Benders configuration `TSSBlock/BDSSMILPCfg.txt`, whose subproblems give the multipliers of the columns of a Farkas certificate without the costs (`intHomogeneousDirection 1`). See [PR #135](https://github.com/SPSUnipi/pySMSpp/pull/135)
 * Support newer numpy and netcdf. See [PR #136](https://github.com/SPSUnipi/pySMSpp/pull/136)
 * Drop unnecessary dependencies mypy and h5py. See [PR #137](https://github.com/SPSUnipi/pySMSpp/pull/137)
