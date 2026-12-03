@@ -25,7 +25,13 @@ LagrangianDualSolver  # name of the Solver
 
 1  # f_diff == 1 ==> only the entries listed below are changed
 
-3 # number of integer parameters
+6 # number of integer parameters
+
+intMPStbl         4 # trust region, whose master is an LP that HiGHS
+                    # solves, unlike the QP of the proximal one
+intMnNSC          3 # min number of consecutive NS with the same t for a t
+                    # decrease: the radius shrinks more slowly
+inttSPar1         0 # no long-term t-strategy for the radius
 
 int_LDSlv_iBCopy  0 # 1 if sub-Block must be R3B-copied
 intLogVerb        1 # log verbosity of main Bundle algorithm
@@ -48,9 +54,9 @@ dblMinNrEvls        -1 # every component is evaluated at each iteration: a
                        # to 132 and 168
 dblRelAcc         1e-5 # relative accuracy required to solution
 dbltStar         -1e+0 # stopping parameter: multiplied to || residual || to estimate gap
-dblmxIncr            2 # max increase of t
-dbltMaior         1e+9 # maximum value for t
-dbltInit          1e-3 # initial value for t
+dblmxIncr           10 # max increase of t
+dbltMaior         1e+6 # maximum value for t
+dbltInit          1e+1 # initial radius of the trust region
 
 1 # number of string parameters
 
