@@ -817,7 +817,7 @@ class SDDPSolver(SMSPPSolverTool):
         solve = re.findall(
             r"^Solve \d+: status (-?\d+) .* backward (\S+) forward (\S+)",
             log,
-            re.M,
+            re.MULTILINE,
         )
         if out is not None:
             self._lower_bound = float(out.group(1))
