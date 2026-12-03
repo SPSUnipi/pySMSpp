@@ -27,7 +27,10 @@ LagrangianDualSolver  # name of the Solver
 
 1  # f_diff == 1 ==> only the entries listed below are changed
 
-5 # number of integer parameters
+6 # number of integer parameters
+
+intMPStbl         4 # trust region, whose master is an LP that HiGHS
+                    # solves, unlike the QP of the proximal one
 
 intMaxThread      8 # threads evaluating the components of an iteration
 intParFrm         1 # futures consumed in a fixed order: deterministic

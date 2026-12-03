@@ -8,6 +8,7 @@
 
 ### Minor Changes and Bug Fixes
 
+* The BundleSolver of the templates that use HiGHS uses the trust region (`intMPStbl 4`), whose master is a linear program: `InvestmentBlock/BSPar.txt`, `TSSBlock/TSSBSCfg-IB.txt`, the Lagrangian duals of `TSSBlock` (`TSSBSCfg-LD-IP.txt`, `TSSBSCfg-LD-IP-par.txt`, `TSSBSCfg-LDLD.txt`, `TSSBSCfg-PPH.txt`, `TSSBSCfg-LDrec.txt`, `TSSBSCfg-LDrec-par.txt`), the master of `TSSBSCfg-BDS-CVX-LD.txt`, the stages of `SDDPBlock/SDDPSCfg-LD.txt` and the Lagrangian dual of `SVMBlock/SVMSCfg-LD.txt`. With the proximal stabilization the active set method of HiGHS failed on the quadratic master, and the solves stopped with an error, stalled or ended away from the optimum. See [PR #144](https://github.com/SPSUnipi/pySMSpp/pull/144)
 * Fix the feasibility cuts of the Benders configuration `TSSBlock/BDSSMILPCfg.txt`, whose subproblems give the multipliers of the columns of a Farkas certificate without the costs (`intHomogeneousDirection 1`). See [PR #135](https://github.com/SPSUnipi/pySMSpp/pull/135)
 * Support newer numpy and netcdf. See [PR #136](https://github.com/SPSUnipi/pySMSpp/pull/136)
 * Drop unnecessary dependencies mypy and h5py. See [PR #137](https://github.com/SPSUnipi/pySMSpp/pull/137)

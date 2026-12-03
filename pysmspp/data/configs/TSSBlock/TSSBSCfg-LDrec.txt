@@ -25,7 +25,14 @@ LagrangianDualSolver  # name of the Solver
 
 1  # f_diff == 1 ==> only the entries listed below are changed
 
-4 # number of integer parameters
+7 # number of integer parameters
+
+intMPStbl         4 # trust region, whose master is an LP that HiGHS
+                    # solves, unlike the QP of the proximal one
+intMnNSC          3 # min number of consecutive NS with the same t for a t
+                    # decrease: the radius shrinks more slowly
+intMaxIter    50000 # the trust region takes more iterations than the
+                    # proximal stabilization
 
 intRecursive      1 # decompose the descendants too
 
