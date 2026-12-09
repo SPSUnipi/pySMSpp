@@ -8,7 +8,7 @@
 
 ### Minor Changes and Bug Fixes
 
-* 
+* The `-par` templates `TSSBlock/TSSBSCfg-LD-IP-par.txt`, `TSSBlock/TSSBSCfg-LDLD-par.txt` and `TSSBlock/TSSBSCfg-LDrec-par.txt` consume the components of the ParallelBundleSolver as they complete (`intParFrm 0`), so that no thread waits for another, rather than in a fixed order. See [PR #143](https://github.com/SPSUnipi/pySMSpp/pull/143)
 
 
 ## Version v0.3.0
