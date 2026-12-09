@@ -32,7 +32,13 @@ PrimalProximalHeur    # name of 2nd Solver
 
 1  # f_diff == 1 ==> only the entries listed below are changed
 
-5 # number of integer parameters
+8 # number of integer parameters
+
+intMPStbl         4 # trust region, whose master is an LP that HiGHS
+                    # solves, unlike the QP of the proximal one
+intMnNSC          3 # min number of consecutive NS with the same t for a t
+                    # decrease: the radius shrinks more slowly
+inttSPar1         0 # no long-term t-strategy for the radius
 
 intUseWarmStartPSol 0 # the first iteration solves the plain Lagrangian Dual,
                       # so its bound is valid for the integer problem and
@@ -61,9 +67,9 @@ dblMinNrEvls        -1 # every component is evaluated at each iteration: a
                        # to 132 and 168
 dblRelAcc         1e-5 # relative accuracy required to solution
 dbltStar         -1e+0 # stopping parameter: multiplied to || residual || to estimate gap
-dblmxIncr            2 # max increase of t
-dbltMaior         1e+9 # maximum value for t
-dbltInit          1e-3 # initial value for t
+dblmxIncr           10 # max increase of t
+dbltMaior         1e+6 # maximum value for t
+dbltInit          1e+1 # initial radius of the trust region
 
 3 # number of string parameters
 
