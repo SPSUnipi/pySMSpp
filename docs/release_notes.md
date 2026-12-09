@@ -8,7 +8,7 @@
 
 ### Minor Changes and Bug Fixes
 
-* 
+* The `-par` templates `TSSBlock/TSSBSCfg-LD-IP-par.txt`, `TSSBlock/TSSBSCfg-LDLD-par.txt` and `TSSBlock/TSSBSCfg-LDrec-par.txt` consume the components of the ParallelBundleSolver as they complete (`intParFrm 0`), so that no thread waits for another, rather than in a fixed order. See [PR #143](https://github.com/SPSUnipi/pySMSpp/pull/143)
 
 
 ## Version v0.3.0
@@ -20,7 +20,6 @@
 ### Minor Changes and Bug Fixes
 
 * Fix the feasibility cuts of the Benders configuration `TSSBlock/BDSSMILPCfg.txt`, whose subproblems give the multipliers of the columns of a Farkas certificate without the costs (`intHomogeneousDirection 1`). See [PR #135](https://github.com/SPSUnipi/pySMSpp/pull/135)
-* The `-par` templates `TSSBlock/TSSBSCfg-LD-IP-par.txt`, `TSSBlock/TSSBSCfg-LDLD-par.txt` and `TSSBlock/TSSBSCfg-LDrec-par.txt` consume the components of the ParallelBundleSolver as they complete (`intParFrm 0`), so that no thread waits for another, rather than in a fixed order.
 * Support newer numpy and netcdf. See [PR #136](https://github.com/SPSUnipi/pySMSpp/pull/136)
 * Drop unnecessary dependencies mypy and h5py. See [PR #137](https://github.com/SPSUnipi/pySMSpp/pull/137)
 * Stabilize tests with smspp-project v0.8.0. See [PR #140](https://github.com/SPSUnipi/pySMSpp/pull/140)
