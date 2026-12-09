@@ -8,7 +8,7 @@
 
 ### Minor Changes and Bug Fixes
 
-* 
+* Restore the words lost in the comment of `Method` in `InvestmentBlock/MPCfg.txt`. See [PR #145](https://github.com/SPSUnipi/pySMSpp/pull/145)
 
 
 ## Version v0.3.0
@@ -23,7 +23,6 @@
 * Support newer numpy and netcdf. See [PR #136](https://github.com/SPSUnipi/pySMSpp/pull/136)
 * Drop unnecessary dependencies mypy and h5py. See [PR #137](https://github.com/SPSUnipi/pySMSpp/pull/137)
 * Stabilize tests with smspp-project v0.8.0. See [PR #140](https://github.com/SPSUnipi/pySMSpp/pull/140)
-* Restore the words lost in the comment of `Method` in `InvestmentBlock/MPCfg.txt`. See [PR #145](https://github.com/SPSUnipi/pySMSpp/pull/145)
 
 
 ## Version v0.2.0
