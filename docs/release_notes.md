@@ -8,7 +8,7 @@
 
 ### Minor Changes and Bug Fixes
 
-* 
+* `SDDPSolver.parse_solver_log()` reads the bounds and the status from the line `Solve k:` of `sddp_solver` when the log of the SDDPSolver has no values, as with `intLogVerb 0`, where it failed with an `AttributeError`. See [PR #146](https://github.com/SPSUnipi/pySMSpp/pull/146)
 
 
 ## Version v0.3.0
