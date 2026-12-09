@@ -8,7 +8,7 @@
 
 ### Minor Changes and Bug Fixes
 
-* 
+* Remove `intHomogeneousDirection` from `TSSBlock/BDSSMILPCfg.txt`, `TSSBlock/BDSSCfg-HiGHS.txt` and `TSSBlock/BSCfg-IB.txt`: since smspp-project v0.8.0 the multipliers of a Farkas certificate are those without the costs whatever it is, and the next release of SMS++ no longer has the parameter. See [PR #142](https://github.com/SPSUnipi/pySMSpp/pull/142)
 
 
 ## Version v0.3.0
