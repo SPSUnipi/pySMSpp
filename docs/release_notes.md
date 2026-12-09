@@ -4,7 +4,7 @@
 
 ### New Features and Major Changes
 
-* 
+* Drop deprecated `computational_time` property. See [PR #147](https://github.com/SPSUnipi/pySMSpp/pull/147)
 
 ### Minor Changes and Bug Fixes
 
