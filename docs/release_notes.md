@@ -8,6 +8,8 @@
 
 ### Minor Changes and Bug Fixes
 
+* The `-par` templates `TSSBlock/TSSBSCfg-LD-IP-par.txt`, `TSSBlock/TSSBSCfg-LDLD-par.txt` and `TSSBlock/TSSBSCfg-LDrec-par.txt` consume the components of the ParallelBundleSolver as they complete (`intParFrm 0`), so that no thread waits for another, rather than in a fixed order. See [PR #143](https://github.com/SPSUnipi/pySMSpp/pull/143)
+
 * Remove `intHomogeneousDirection` from `TSSBlock/BDSSMILPCfg.txt`, `TSSBlock/BDSSCfg-HiGHS.txt` and `TSSBlock/BSCfg-IB.txt`: since smspp-project v0.8.0 the multipliers of a Farkas certificate are those without the costs whatever it is, and the next release of SMS++ no longer has the parameter. See [PR #142](https://github.com/SPSUnipi/pySMSpp/pull/142)
 
 
