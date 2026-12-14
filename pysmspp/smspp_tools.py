@@ -5,7 +5,6 @@ import re
 import subprocess
 import threading
 import time
-import warnings
 from pathlib import Path
 
 import numpy as np
@@ -522,17 +521,6 @@ class SMSPPSolverTool:
     def total_time(self):
         """The total time spent in optimize(), including solution loading, in seconds."""
         return self._total_time
-
-    @property
-    def computational_time(self):
-        """Deprecated alias for total_time."""
-        warnings.warn(
-            "computational_time will be deprecated in the next release; "
-            "use total_time instead.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self.total_time
 
 
 class UCBlockSolver(SMSPPSolverTool):
