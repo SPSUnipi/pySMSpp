@@ -8,6 +8,8 @@
 
 ### Minor Changes and Bug Fixes
 
+* `SDDPSolver.parse_solver_log()` reads the bounds and the status from the line `Solve k:` of `sddp_solver` when the log of the SDDPSolver has no values, as with `intLogVerb 0`, where it failed with an `AttributeError`. See [PR #146](https://github.com/SPSUnipi/pySMSpp/pull/146)
+
 * Restore the words lost in the comment of `Method` in `InvestmentBlock/MPCfg.txt`. See [PR #145](https://github.com/SPSUnipi/pySMSpp/pull/145)
 
 * The BundleSolver of the templates that use HiGHS uses the trust region (`intMPStbl 4`), whose master is a linear program: `InvestmentBlock/BSPar.txt`, `TSSBlock/TSSBSCfg-IB.txt`, the Lagrangian duals of `TSSBlock` (`TSSBSCfg-LD-IP.txt`, `TSSBSCfg-LD-IP-par.txt`, `TSSBSCfg-LDLD.txt`, `TSSBSCfg-PPH.txt`, `TSSBSCfg-LDrec.txt`, `TSSBSCfg-LDrec-par.txt`), the master of `TSSBSCfg-BDS-CVX-LD.txt`, the stages of `SDDPBlock/SDDPSCfg-LD.txt` and the Lagrangian dual of `SVMBlock/SVMSCfg-LD.txt`. With the proximal stabilization the active set method of HiGHS failed on the quadratic master, and the solves stopped with an error, stalled or ended away from the optimum. See [PR #144](https://github.com/SPSUnipi/pySMSpp/pull/144)

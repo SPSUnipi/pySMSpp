@@ -134,6 +134,37 @@ def test_compute_time_is_reset_when_missing(solver_class, log):
         assert np.isnan(solver.compute_time)
 
 
+def test_sddp_status_from_the_solve_line():
+    """With intLogVerb 0 the status and the values are those of "Solve k:"."""
+    solver = SDDPSolver()
+
+    solver._log = (
+        "Optimal solution found\n"
+        "Solve 0: status 10 iterations 3 forward solves 2304 backward solves "
+        "33959 backward 120 forward 123 cuts moved 0 removed 0\n"
+    )
+    solver.parse_solver_log()
+    assert solver.status_code == 10
+    assert solver.lower_bound == pytest.approx(120.0)
+    assert solver.upper_bound == pytest.approx(123.0)
+
+    # kCurveCross, the last solve being the one that counts
+    solver._log += (
+        "Backward and forward values crossed before reaching the required "
+        "accuracy\n"
+        "Solve 1: status 21 iterations 5 forward solves 3840 backward solves "
+        "56598 backward 121 forward 119 cuts moved 2 removed 1\n"
+    )
+    solver.parse_solver_log()
+    assert solver.status_code == 21
+    assert not solver.is_optimal
+
+    solver._log = "nothing of the kind\n"
+    solver.parse_solver_log()
+    assert solver.status_code is None
+    assert not solver.is_optimal
+
+
 def test_investment_status_is_not_the_value():
     """A finite objective of an InvestmentBlock run that failed is no success."""
     solver = InvestmentBlockSolver()

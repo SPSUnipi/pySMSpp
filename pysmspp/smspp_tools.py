@@ -812,10 +812,30 @@ class SDDPSolver(SMSPPSolverTool):
             self._upper_bound = np.nan
             return
 
-        out = re.search(r"Backward value: (.*)\nForward value: (.*)\n(.*)\n", self._log)
-        self._lower_bound = float(out.group(1).replace("\r", ""))
-        self._upper_bound = float(out.group(2).replace("\r", ""))
-        smspp_status = out.group(3).replace("\r", "")
+        log = self._log.replace("\r", "")
+        out = re.search(r"Backward value: (.*)\nForward value: (.*)\n(.*)\n", log)
+        solve = re.findall(
+            r"^Solve \d+: status (-?\d+) .* backward (\S+) forward (\S+)",
+            log,
+            re.MULTILINE,
+        )
+        if out is not None:
+            self._lower_bound = float(out.group(1))
+            self._upper_bound = float(out.group(2))
+            smspp_status = out.group(3)
+        elif solve:
+            # with intLogVerb 0 SDDPSolver prints no value, while sddp_solver
+            # always prints a line "Solve k: status ..." for each solve
+            smspp_status, backward, forward = solve[-1]
+            self._lower_bound = float(backward)
+            self._upper_bound = float(forward)
+        else:
+            self._status = "Failed"
+            self._status_code = None
+            self._objective_value = np.nan
+            self._lower_bound = np.nan
+            self._upper_bound = np.nan
+            return
         self._objective_value = self._upper_bound
         self._status_code = _status_code_of(smspp_status)
 
