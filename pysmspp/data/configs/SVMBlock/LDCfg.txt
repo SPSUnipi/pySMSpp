@@ -19,7 +19,10 @@ ComputeConfig # exact type of the ComputeConfig object
 
 # now all the integer parameters
 # first those of LagrangianDualSolver proper
-intMPStbl              0 # stabilization: 0 = proximal, 1 = level, 2 = doubly stabilized
+intMPStbl              4 # stabilization: 4 = trust region, whose master is
+                         # an LP: the QP master of the proximal one (0) is
+                         # not always solved by the HiGHSMILPSolver of
+                         # MPBCfg.txt, which stops the dual with an error
 int_LDSlv_iBCopy       0 # 1 if sub-Block must be R3B-copied
 int_LDSlv_NNMult       0 # the consensus constraints are equalities, hence
                          # their multipliers are free
