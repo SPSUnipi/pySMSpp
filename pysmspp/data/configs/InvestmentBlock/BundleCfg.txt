@@ -14,7 +14,11 @@ ComputeConfig # exact type of the ComputeConfig object
 17 # number of integer parameters
 
 # now all the integer parameters
-intMPStbl              0 # stabilization: 0 = proximal, 1 = level, 2 = doubly
+intMPStbl              4 # stabilization: 4 = trust region, whose master is
+                         # an LP: the QP master of the proximal one (0) is
+                         # not always solved by the HiGHSMILPSolver of
+                         # MPBCfg.txt, which leaves the bundle above the
+                         # optimum or stuck in errors of the master
 intDoEasy  0      # do easy components for (some) LagBFunction
 intMaxIter 10000  # max number of iterations for each call
 intMaxThread 6	   # MaxThread, max number of new tasks to spawn
