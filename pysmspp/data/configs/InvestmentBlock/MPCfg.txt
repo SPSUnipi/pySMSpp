@@ -26,11 +26,12 @@ intMaxThread    1 # single-threaded for deterministic master reproducibility
 # All specific GUROBI parameter (uncomment based on Solver)
 # Method 1 # 0 = primal, 1 = dual simplex, 2 = barrier: the multipliers
                   # of the master ARE the algorithm, and an interior point
-                  # them only to about 1e-7 relative, which the stopping test
-                  # of the bundle cannot survive; besides, the barrier cannot
-                  # restart from the previous basis, so it re-solves the
-                  # from scratch at every call, while the simplex
-                  # after the new columns for a fraction of the iterations
+                  # gives them only to about 1e-7 relative, which the
+                  # stopping test of the bundle cannot survive; besides, the
+                  # barrier cannot restart from the previous basis, so it
+                  # re-solves the master from scratch at every call, while
+                  # the simplex reoptimizes after the new columns in a
+                  # fraction of the iterations
 #NumericFocus 1   # 0 = auto, 1..3 = increasing precision focus: the master
                   # is small and re-solved thousands of times, so whatever
                   # extra care is asked is paid at every one of them, and 3

@@ -25,7 +25,10 @@ LagrangianDualSolver  # name of the Solver
 
 1  # f_diff == 1 ==> only the entries listed below are changed
 
-3 # number of integer parameters
+4 # number of integer parameters
+
+intMPStbl         4 # trust region, whose master is an LP that HiGHS
+                    # solves, unlike the QP of the proximal one
 
 int_LDSlv_iBCopy  0 # 1 if sub-Block must be R3B-copied
 intLogVerb        1 # log verbosity of main Bundle algorithm

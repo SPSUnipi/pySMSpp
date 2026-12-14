@@ -2,8 +2,9 @@
 # - - - - - - - - - - - - - - BDSCfg-CVX-LD.txt - - - - - - - - - - - - - - -
 #
 # The ComputeConfig of BDSCfg-LD.txt in the convex regime: the master is
-# solved by the BundleSolver of BDSMCfg-CVX.txt, the value functions of the
-# subproblems being components of its Objective.
+# solved by the BundleSolver of BDSMCfg-CVX-LP.txt, with a trust region
+# whose master is a linear program that HiGHS solves, the value functions
+# of the subproblems being components of its Objective.
 #
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -22,7 +23,7 @@ int_BDSlv_Regime  0  # 0 = convex master, 1 = MILP master
 1  # number of string parameters
 
 # now all the string parameters
-str_Mstr_BSCfg  BDSMCfg-CVX.txt  # BlockSolverConfig of the master
+str_Mstr_BSCfg  BDSMCfg-CVX-LP.txt  # BlockSolverConfig of the master
 
 0  # number of vector-of-int parameters
 
