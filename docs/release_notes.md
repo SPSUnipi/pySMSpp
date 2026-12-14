@@ -8,6 +8,8 @@
 
 ### Minor Changes and Bug Fixes
 
+* Restore the words lost in the comment of `Method` in `InvestmentBlock/MPCfg.txt`. See [PR #145](https://github.com/SPSUnipi/pySMSpp/pull/145)
+
 * The BundleSolver of the templates that use HiGHS uses the trust region (`intMPStbl 4`), whose master is a linear program: `InvestmentBlock/BSPar.txt`, `TSSBlock/TSSBSCfg-IB.txt`, the Lagrangian duals of `TSSBlock` (`TSSBSCfg-LD-IP.txt`, `TSSBSCfg-LD-IP-par.txt`, `TSSBSCfg-LDLD.txt`, `TSSBSCfg-PPH.txt`, `TSSBSCfg-LDrec.txt`, `TSSBSCfg-LDrec-par.txt`), the master of `TSSBSCfg-BDS-CVX-LD.txt`, the stages of `SDDPBlock/SDDPSCfg-LD.txt` and the Lagrangian dual of `SVMBlock/SVMSCfg-LD.txt`. With the proximal stabilization the active set method of HiGHS failed on the quadratic master, and the solves stopped with an error, stalled or ended away from the optimum. See [PR #144](https://github.com/SPSUnipi/pySMSpp/pull/144)
 
 * The `-par` templates `TSSBlock/TSSBSCfg-LD-IP-par.txt`, `TSSBlock/TSSBSCfg-LDLD-par.txt` and `TSSBlock/TSSBSCfg-LDrec-par.txt` consume the components of the ParallelBundleSolver as they complete (`intParFrm 0`), so that no thread waits for another, rather than in a fixed order. See [PR #143](https://github.com/SPSUnipi/pySMSpp/pull/143)
