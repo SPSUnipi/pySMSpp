@@ -3,8 +3,8 @@
 #
 # TSSBSCfg-LDrec.txt with a ParallelBundleSolver as its bundle: the
 # components of an iteration are evaluated by 8 threads and consumed in
-# a fixed order (intParFrm 1), so that the run does not depend on the
-# order the threads finish in.
+# the order they are completed in (intParFrm 0), so that no thread waits
+# for another; the run is therefore not reproducible.
 #
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -27,10 +27,17 @@ LagrangianDualSolver  # name of the Solver
 
 1  # f_diff == 1 ==> only the entries listed below are changed
 
-6 # number of integer parameters
+9 # number of integer parameters
+
+intMPStbl         4 # trust region, whose master is an LP that HiGHS
+                    # solves, unlike the QP of the proximal one
+intMnNSC          3 # min number of consecutive NS with the same t for a t
+                    # decrease: the radius shrinks more slowly
+intMaxIter    50000 # the trust region takes more iterations than the
+                    # proximal stabilization
 
 intMaxThread      8 # threads evaluating the components of an iteration
-intParFrm         1 # futures consumed in a fixed order: deterministic
+intParFrm         0 # futures consumed as they complete: no idle thread
 
 intRecursive      1 # decompose the descendants too
 
