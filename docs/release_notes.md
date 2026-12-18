@@ -8,6 +8,10 @@
 
 ### Minor Changes and Bug Fixes
 
+* `InvestmentBlockSolver.parse_solver_log()` and `InvestmentBlockTestSolver.parse_solver_log()` read the objective from the last line `Fi* =` of the log, that of the outer BundleSolver, and no longer from the first, which belongs to an inner Solver when this logs too, as the Lagrangian dual of `TSSBlock/InnerBCfg-LD.txt`. See [PR #149](https://github.com/SPSUnipi/pySMSpp/pull/149)
+
+* `InvestmentBlock.csv` describes the dimensions `ObjectiveSense` and `ScenarioDecomposition` of InvestmentBlock, so that an InvestmentBlock built with them no longer fails with `Attribute ... not found in block InvestmentBlock`. See [PR #149](https://github.com/SPSUnipi/pySMSpp/pull/149)
+
 * `SDDPSolver.parse_solver_log()` reads the bounds and the status from the line `Solve k:` of `sddp_solver` when the log of the SDDPSolver has no values, as with `intLogVerb 0`, where it failed with an `AttributeError`. See [PR #146](https://github.com/SPSUnipi/pySMSpp/pull/146)
 
 * Restore the words lost in the comment of `Method` in `InvestmentBlock/MPCfg.txt`. See [PR #145](https://github.com/SPSUnipi/pySMSpp/pull/145)
