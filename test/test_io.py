@@ -2,7 +2,13 @@ import os
 
 import numpy as np
 import pytest
-from conftest import build_svm_network, check_compare_nc, get_network
+from conftest import (
+    build_base_investmentblock,
+    build_svm_network,
+    build_tssb_block,
+    check_compare_nc,
+    get_network,
+)
 
 import pysmspp
 
@@ -46,3 +52,28 @@ def test_load_save_svm_network(block_type):
     original = net.blocks["Block_0"]
     for name in ("X", "Y"):
         assert np.allclose(block.variables[name].data, original.variables[name].data)
+
+
+def test_load_save_investmentblock_sense_and_decomposition():
+    """
+    The dimensions ObjectiveSense and ScenarioDecomposition of an
+    InvestmentBlock over a TwoStageStochasticBlock survive a round trip.
+    """
+    fp = "test/temp/InvestmentBlock_TSSB.nc4"
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+
+    tssb = build_tssb_block(get_network("TSSB_EC_CO_Test_TUB_simple.nc4"))
+    net = pysmspp.SMSNetwork(file_type=pysmspp.SMSFileType.eBlockFile)
+    build_base_investmentblock(
+        net,
+        innerblock=tssb.blocks["Block_0"],
+        ObjectiveSense=0,
+        ScenarioDecomposition=0,
+    )
+    net.to_netcdf(fp, force=True)
+
+    block = pysmspp.SMSNetwork(fp).blocks["InvestmentBlock"]
+
+    assert block.blocks["InnerBlock"].block_type == "TwoStageStochasticBlock"
+    assert block.dimensions["ObjectiveSense"].value == 0
+    assert block.dimensions["ScenarioDecomposition"].value == 0

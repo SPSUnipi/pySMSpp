@@ -347,7 +347,7 @@ def add_ucblock_with_one_unit(b, name_inner_block="Block_0", **kwargs):
     return b
 
 
-def build_base_investmentblock(b, innerblock=None):
+def build_base_investmentblock(b, innerblock=None, **kwargs):
     """
     Build a sample InvestmentBlock to the network.
     """
@@ -365,6 +365,7 @@ def build_base_investmentblock(b, innerblock=None):
         LowerBound=Variable("LowerBound", "double", ("NumAssets",), [1e-6]),
         UpperBound=Variable("UpperBound", "double", ("NumAssets",), [10000.0]),
         InnerBlock=innerblock,
+        **kwargs,
     )
     return b
 
