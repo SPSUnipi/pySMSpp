@@ -607,7 +607,8 @@ class InvestmentBlockTestSolver(SMSPPSolverTool):
 
         self._parse_compute_time()
 
-        res = re.search(r"Fi\* = (.*)\n", self._log)
+        # the last one, of the outer Solver: an inner Solver logs its own
+        res = re.findall(r"Fi\* = (.*)\n", self._log)
 
         if not res:  # if success not found
             self._status = "Failed"
@@ -617,7 +618,7 @@ class InvestmentBlockTestSolver(SMSPPSolverTool):
             self._upper_bound = np.nan
             return
 
-        self._objective_value = float(res.group(1).replace("\r", ""))
+        self._objective_value = float(res[-1].replace("\r", ""))
 
         res = re.search("Solver status: (.*)\n", self._log)
         smspp_status = res.group(1).replace("\r", "")
@@ -681,7 +682,8 @@ class InvestmentBlockSolver(SMSPPSolverTool):
 
         self._parse_compute_time()
 
-        res = re.search(r"Fi\* = (.*)\n", self._log)
+        # the last one, of the outer Solver: an inner Solver logs its own
+        res = re.findall(r"Fi\* = (.*)\n", self._log)
 
         if not res:  # if success not found
             self._status = "Failed"
@@ -691,7 +693,7 @@ class InvestmentBlockSolver(SMSPPSolverTool):
             self._upper_bound = np.nan
             return
 
-        self._objective_value = float(res.group(1).replace("\r", ""))
+        self._objective_value = float(res[-1].replace("\r", ""))
 
         res = re.search("Solver status: (.*)\n", self._log)
         smspp_status = res.group(1).replace("\r", "")
