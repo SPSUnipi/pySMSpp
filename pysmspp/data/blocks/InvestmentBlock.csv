@@ -3,6 +3,8 @@ InvestmentBlock,block_type,Attribute,Attribute,str,-,-,,required,Type of the blo
 InvestmentBlock,id,Attribute,Attribute,str,-,-,,optional,Id of the block
 InvestmentBlock,NumAssets,Dimension,Dimension,int,-,-,,required,Number of assets subject to investment
 InvestmentBlock,NumConstraints,Dimension,Dimension,int,-,-,,optional,Number of linear constraints
+InvestmentBlock,ObjectiveSense,Dimension,Dimension,int,-,-,1,optional,Objective sense; zero means maximization while a nonzero value or absence means minimization
+InvestmentBlock,ScenarioDecomposition,Dimension,Dimension,int,-,-,1,optional,One or absence splits an inner Block made of Blocks of the class of the methods of the assets (e.g. the scenarios of a TwoStageStochasticBlock) into one component each; zero leaves it whole; any other value is refused
 InvestmentBlock,Assets,Variable,Variable,int,NumAssets,-,,required,Asset index in the list of assets subject to investment
 InvestmentBlock,AssetType,Variable,Variable,int,-|NumAssets,-,,required,Type of each asset (0: UnitBlock; 1: NetworkBlock)
 InvestmentBlock,Cost,Variable,Variable,double,-|NumAssets,-,,required,Investment cost of each asset

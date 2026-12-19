@@ -8,6 +8,10 @@
 
 ### Minor Changes and Bug Fixes
 
+* `InvestmentBlockSolver` calls `investmentblock_solver` with `-o` and reads the objective from the line `Solution value:`, the value of the outer Solver, and no longer from the first line `Fi* =` of the log, which belongs to an inner Solver when this logs too, as the Lagrangian dual of `TSSBlock/InnerBCfg-LD.txt`; without that line it reads the last line `Fi* =`, as `InvestmentBlockTestSolver.parse_solver_log()` now does. See [PR #149](https://github.com/SPSUnipi/pySMSpp/pull/149)
+
+* `InvestmentBlock.csv` describes the dimensions `ObjectiveSense` and `ScenarioDecomposition` of InvestmentBlock, so that an InvestmentBlock built with them no longer fails with `Attribute ... not found in block InvestmentBlock`. See [PR #149](https://github.com/SPSUnipi/pySMSpp/pull/149)
+
 * The docstring of `SMSPPSolverTool.__init__` no longer says that the option `-o` is added by default, which it is not. See [PR #150](https://github.com/SPSUnipi/pySMSpp/pull/150)
 
 * `SDDPSolver.parse_solver_log()` reads the bounds and the status from the line `Solve k:` of `sddp_solver` when the log of the SDDPSolver has no values, as with `intLogVerb 0`, where it failed with an `AttributeError`. See [PR #146](https://github.com/SPSUnipi/pySMSpp/pull/146)

@@ -178,6 +178,49 @@ def test_investment_status_is_not_the_value():
     assert solver.status.startswith("Failed")
 
 
+@pytest.mark.parametrize(
+    "solver_class", [InvestmentBlockSolver, InvestmentBlockTestSolver]
+)
+def test_investment_objective_is_the_last_one(solver_class):
+    """The inner Solver logs its own Fi* before the outer BundleSolver does,
+    as the Lagrangian dual of TSSBlock/InnerBCfg-LD.txt in every scenario."""
+    solver = solver_class()
+
+    solver._log = (
+        "Call 1: 106 ~ 315 ~ 0.0419 ~ 0.0240 -> optimal ~ Fi* = 2.4885308763e+10\n"
+        "Call 1: 106 ~ 315 ~ 0.0390 ~ 0.0213 -> optimal ~ Fi* = 2.6937705362e+10\n"
+        "Call 1: 34 ~ 273 ~ 1.8043 ~ 1.7968 -> optimal ~ Fi* = 2.1124685885e+06\n"
+        "Solver status: 10\n"
+    )
+    solver.parse_solver_log()
+    assert solver.objective_value == pytest.approx(2.1124685885e06)
+    assert solver.status.startswith("Success")
+
+
+def test_investment_objective_is_the_value_of_the_outer_solver():
+    """With -o investmentblock_solver prints the value of the outer Solver,
+    which is the objective also when only an inner Solver logs Fi*, as with
+    intLogVerb 0 on the outer BundleSolver."""
+    command = InvestmentBlockSolver(
+        fp_network="net/InvestmentBlock.nc4",
+        configfile="config/TSSBSCfg-IB.txt",
+    ).calculate_executable_call()
+    assert "-o" in command
+
+    solver = InvestmentBlockSolver()
+    solver._log = (
+        "Call 1: 106 ~ 315 ~ 0.0419 ~ 0.0240 -> optimal ~ Fi* = 2.4885308763e+10\n"
+        "Call 1: 106 ~ 315 ~ 0.0390 ~ 0.0213 -> optimal ~ Fi* = 2.6937705362e+10\n"
+        "Solver status: 10\n"
+        "Solution value: 2112468.5884999998473\n"
+        "Solution: \n"
+        "0 1.5\n"
+    )
+    solver.parse_solver_log()
+    assert solver.objective_value == pytest.approx(2.1124685885e06)
+    assert solver.status.startswith("Success")
+
+
 def test_sddp_lagrangian_recipe_passes_its_block_config():
     """The Lagrangian recipe of the SDDPBlock templates is the pair -B -S:
     without -B the tool reads its default SDDPBCfg.txt, i.e., the formulation
