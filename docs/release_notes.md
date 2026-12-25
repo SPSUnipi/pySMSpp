@@ -8,7 +8,7 @@
 
 ### Minor Changes and Bug Fixes
 
-* 
+* `TSSBlock/TUBSCfg-DP.txt` gives 1 as the number of ComputeConfig, so that SMS++ reads the ComputeConfig that follows instead of skipping it. See [PR #151](https://github.com/SPSUnipi/pySMSpp/pull/151)
 
 
 ## Version v0.4.0
