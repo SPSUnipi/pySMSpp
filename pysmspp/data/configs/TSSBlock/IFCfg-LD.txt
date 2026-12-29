@@ -26,10 +26,12 @@
 0  # number of vector-of-string parameters
 
 # pointer to the "extra" Configuration: the BlockSolverConfig of the inner
-# Block of the InvestmentFunction
+# Block of the InvestmentFunction, and the BlockConfig of its UCBlock, with
+# the Solver of the copy of a unit sized by copies
 SimpleConfiguration<std::map<std::string,Configuration*>>
-1                  # the number of elements in the map
+2                  # the number of elements in the map
 BlockSolverConfig  *TSSBSCfg-LDrec.txt
+UnitBlockConfig    *UnitBCfg.txt
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # - - - - - - - - - - - - - - END IFCfg-LD.txt  - - - - - - - - - - - - - - -

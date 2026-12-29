@@ -8,7 +8,7 @@
 
 ### Minor Changes and Bug Fixes
 
-* 
+* Give the InvestmentFunction of the templates the Solver of the copy of a unit sized by copies (`UnitBCfg.txt`). See [PR #152](https://github.com/SPSUnipi/pySMSpp/pull/152)
 
 
 ## Version v0.4.0
